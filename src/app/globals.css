@@ -1,26 +1,288 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================
+   THEOLOGY OF ANGELS - GLOBAL STYLES
+   Parchment / Liturgical / Academic Design
+   ============================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* - Background - */
+  --color-parchment: #FDFBF7;
+  --color-parchment-dark: #F5F0E8;
+  --color-parchment-deeper: #EDE6D6;
+
+  /* - Accent Colors - */
+  --color-burgundy: #6B1D2A;
+  --color-burgundy-light: #8B2E3C;
+  --color-burgundy-dark: #4A1018;
+  --color-royal-blue: #1E3A6E;
+  --color-royal-blue-light: #2A4F8F;
+  --color-antique-gold: #B8860B;
+  --color-antique-gold-light: #DAA520;
+  --color-antique-gold-dim: #997018;
+
+  /* - Text - */
+  --color-charcoal: #1E293B;
+  --color-charcoal-light: #334155;
+  --color-charcoal-muted: #64748B;
+
+  /* - Fonts - */
+  --font-heading: var(--font-cormorant), "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --font-body: var(--font-lora), "Georgia", "Cambria", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+::selection {
+  background-color: #DAA52040;
+  color: #1E293B;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-parchment);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  /* Typography improvements for academic feel */
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+/* Drop Cap */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-heading);
+  font-size: 4.5em;
+  line-height: 0.8;
+  padding-right: 0.12em;
+  padding-top: 0.08em;
+  color: var(--color-burgundy);
+  font-weight: 700;
+}
+
+/* ============================================
+   BLOCKQUOTES
+   ============================================ */
+
+.theology-blockquote {
+  border-left: 4px solid var(--color-antique-gold);
+  background: var(--color-parchment-dark);
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-style: italic;
+  color: var(--color-charcoal-light);
+  position: relative;
+}
+
+.theology-blockquote::before {
+  content: "\201C";
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  color: var(--color-antique-gold-dim);
+  position: absolute;
+  left: 0.5rem;
+  top: -0.25rem;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+/* ============================================
+   TABLE STYLES
+   ============================================ */
+
+.theology-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.theology-table thead th {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-parchment);
+  background: var(--color-burgundy);
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--color-antique-gold);
+}
+
+.theology-table tbody td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #D4C9B8;
+  line-height: 1.6;
+  vertical-align: top;
+}
+
+.theology-table tbody tr:nth-child(even) {
+  background: var(--color-parchment-dark);
+}
+
+.theology-table tbody tr:nth-child(odd) {
+  background: transparent;
+}
+
+.theology-table tbody tr:hover {
+  background: var(--color-parchment-deeper);
+  transition: background 0.2s ease;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-parchment-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C4B89A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-antique-gold-dim);
+}
+
+/* ============================================
+   DECORATIVE ELEMENTS
+   ============================================ */
+
+.ornamental-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.ornamental-divider::before,
+.ornamental-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to var(--dir, right),
+      transparent,
+      var(--color-antique-gold),
+      transparent);
+}
+
+.ornamental-divider::before {
+  --dir: right;
+}
+
+.ornamental-divider::after {
+  --dir: left;
+}
+
+/* Section heading decorative underline */
+.section-heading {
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.section-heading::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 4rem;
+  height: 3px;
+  background: linear-gradient(to right, var(--color-burgundy), var(--color-antique-gold));
+  border-radius: 2px;
+}
+
+/* Footnote markers */
+.footnote-ref {
+  font-size: 0.7em;
+  vertical-align: super;
+  color: var(--color-burgundy);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footnote-ref:hover {
+  color: var(--color-antique-gold);
+}
+
+/* APA Format Citation (Hanging Indent) */
+.apa-citation {
+  padding-left: 2.5rem;
+  text-indent: -2.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.8;
+  color: var(--color-charcoal-light);
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   TOC Sidebar Active Indicator
+   ============================================ */
+
+.toc-link {
+  transition: all 0.25s ease;
+  border-left: 3px solid transparent;
+  padding-left: 0.75rem;
+}
+
+.toc-link:hover {
+  color: var(--color-burgundy);
+  border-left-color: var(--color-antique-gold-light);
+}
+
+.toc-link.active {
+  color: var(--color-burgundy);
+  border-left-color: var(--color-burgundy);
+  font-weight: 600;
+  background: linear-gradient(to right, rgba(107, 29, 42, 0.06), transparent);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
 }
